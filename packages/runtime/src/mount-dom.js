@@ -1,6 +1,7 @@
 import { setAttributes } from "./attributes";
 import { addEventListeners } from "./events";
 import { DOM_TYPES } from "./h";
+import { enqueueJob } from "./scheduler";
 import { extractPropsAndEvents } from "./utils/props";
 
 export function mountDOM(vdom, parentEl, index, hostComponent = null) {
@@ -16,6 +17,7 @@ export function mountDOM(vdom, parentEl, index, hostComponent = null) {
       break;
     case DOM_TYPES.COMPONENT:
       createComponentNode(vdom, parentEl, index, hostComponent);
+      enqueueJob(() => vdom.component.onMounted());
       break;
     default:
       throw new Error(`Can't mount DOM of type: ${vdom.type}`);

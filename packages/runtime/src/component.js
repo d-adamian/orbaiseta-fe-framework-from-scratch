@@ -7,7 +7,15 @@ import { Dispatcher } from "./dispatcher";
 
 import equal from "fast-deep-equal";
 
-export function defineComponent({ render, state, ...methods }) {
+const emptyFn = () => {};
+
+export function defineComponent({
+  render,
+  state,
+  onMounted = emptyFn,
+  onUnmounted = emptyFn,
+  ...methods
+}) {
   class Component {
     #isMounted = false;
     #vdom = null;
@@ -22,6 +30,14 @@ export function defineComponent({ render, state, ...methods }) {
       this.state = state ? state(props) : {};
       this.#eventHandlers = eventHandlers;
       this.#parentComponent = parentComponent;
+    }
+
+    onMounted() {
+      return Promise.resolve(onMounted.call(this));
+    }
+
+    onUnmounted() {
+      return Promise.resolve(onUnmounted.call(this));
     }
 
     #wireEventHandlers() {
