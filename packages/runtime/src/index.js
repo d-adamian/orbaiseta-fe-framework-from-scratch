@@ -1,3 +1,4 @@
 export { createApp, createAppNonComponent } from "./app";
 export { defineComponent } from "./component";
 export { h, hFragment, hString } from "./h";
+export { nextTick } from "./scheduler";
